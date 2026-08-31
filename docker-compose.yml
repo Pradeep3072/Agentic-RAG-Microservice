@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  agent_service:
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - OCR_BACKEND_URL=${OCR_BACKEND_URL:-http://host.docker.internal:8000}
